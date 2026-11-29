@@ -1,5 +1,5 @@
-/* Mon Fitness : fonctionnement hors connexion. Version : 2fbd77bfab */
-const CACHE="monfitness-2fbd77bfab";
+/* Mon Fitness : fonctionnement hors connexion. Version : 9440adf5e8 */
+const CACHE="monfitness-9440adf5e8";
 const FILES=["./","index.html","icon.png","manifest.webmanifest"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()));});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
